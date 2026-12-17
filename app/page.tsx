@@ -1,38 +1,28 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { addCollection, Icon } from '@iconify/react'
 import checkBold from '@iconify-icons/ph/check-bold'
 import linkBold from '@iconify-icons/ph/link-bold'
 import shareNetworkBold from '@iconify-icons/ph/share-network-bold'
 import githubLogoBold from '@iconify-icons/ph/github-logo-bold'
-import dribbbleLogoBold from '@iconify-icons/ph/dribbble-logo-bold'
 import linkedinLogoBold from '@iconify-icons/ph/linkedin-logo-bold'
 import coffeeFill from '@iconify-icons/ph/coffee-fill'
-import spotifyLogoFill from '@iconify-icons/ph/spotify-logo-fill'
-import musicNotesFill from '@iconify-icons/ph/music-notes-fill'
-import trendUpBold from '@iconify-icons/ph/trend-up-bold'
 import rocketLaunchFill from '@iconify-icons/ph/rocket-launch-fill'
 import codeBold from '@iconify-icons/ph/code-bold'
-import paintBrushBold from '@iconify-icons/ph/paint-brush-bold'
 import arrowUpRightBold from '@iconify-icons/ph/arrow-up-right-bold'
 import mapPinFill from '@iconify-icons/ph/map-pin-fill'
 import envelopeSimpleFill from '@iconify-icons/ph/envelope-simple-fill'
-import figmaLogoFill from '@iconify-icons/ph/figma-logo-fill'
 import bracketsCurlyBold from '@iconify-icons/ph/brackets-curly-bold'
 import windBold from '@iconify-icons/ph/wind-bold'
 import sparkleFill from '@iconify-icons/ph/sparkle-fill'
+import bookOpenBold from '@iconify-icons/ph/book-open-bold'
+import musicNotesFill from '@iconify-icons/ph/music-notes-fill'
 import databaseFill from '@iconify-icons/ph/database-fill'
-import cursorTextBold from '@iconify-icons/ph/cursor-text-bold'
 import heartFill from '@iconify-icons/ph/heart-fill'
 import arrowRightBold from '@iconify-icons/ph/arrow-right-bold'
 import gitCommitBold from '@iconify-icons/ph/git-commit-bold'
-import targetBold from '@iconify-icons/ph/target-bold'
-import activityBold from '@iconify-icons/ph/activity-bold'
-import caretDownBold from '@iconify-icons/ph/caret-down-bold'
-import chartLineUpBold from '@iconify-icons/ph/chart-line-up-bold'
-import bookOpenBold from '@iconify-icons/ph/book-open-bold'
 import usersThreeBold from '@iconify-icons/ph/users-three-bold'
 import smileyWinkFill from '@iconify-icons/ph/smiley-wink-fill'
 import starFill from '@iconify-icons/ph/star-fill'
@@ -48,32 +38,22 @@ addCollection({
     'link-bold': linkBold,
     'share-network-bold': shareNetworkBold,
     'github-logo-bold': githubLogoBold,
-    'dribbble-logo-bold': dribbbleLogoBold,
     'linkedin-logo-bold': linkedinLogoBold,
     'coffee-fill': coffeeFill,
-    'spotify-logo-fill': spotifyLogoFill,
-    'music-notes-fill': musicNotesFill,
-    'trend-up-bold': trendUpBold,
     'rocket-launch-fill': rocketLaunchFill,
     'code-bold': codeBold,
-    'paint-brush-bold': paintBrushBold,
     'arrow-up-right-bold': arrowUpRightBold,
     'map-pin-fill': mapPinFill,
     'envelope-simple-fill': envelopeSimpleFill,
-    'figma-logo-fill': figmaLogoFill,
     'brackets-curly-bold': bracketsCurlyBold,
     'wind-bold': windBold,
     'sparkle-fill': sparkleFill,
+    'book-open-bold': bookOpenBold,
+    'music-notes-fill': musicNotesFill,
     'database-fill': databaseFill,
-    'cursor-text-bold': cursorTextBold,
     'heart-fill': heartFill,
     'arrow-right-bold': arrowRightBold,
     'git-commit-bold': gitCommitBold,
-    'target-bold': targetBold,
-    'activity-bold': activityBold,
-    'caret-down-bold': caretDownBold,
-    'chart-line-up-bold': chartLineUpBold,
-    'book-open-bold': bookOpenBold,
     'users-three-bold': usersThreeBold,
     'smiley-wink-fill': smileyWinkFill,
     'star-fill': starFill,
@@ -130,7 +110,7 @@ export default function Home() {
 
   async function sharePage() {
     if (navigator.share) {
-      await navigator.share({ title: 'Viraj Jadhav', text: 'Viraj Jadhav · Full-Stack Developer & Creator', url: window.location.href })
+      await navigator.share({ title: 'Viraj Jadhav', text: 'Viraj Jadhav · Developer, creator, and open-source contributor', url: window.location.href })
     } else {
       await copyLink()
     }
@@ -147,7 +127,7 @@ export default function Home() {
           <nav className="desktop-nav" aria-label="Portfolio navigation">
             <a href="#about">about</a>
             <a href="#stack">stack</a>
-            <a href="#analytics">analytics</a>
+            <a href="#work">work</a>
             <a href="#workflow">workflow</a>
             <a href="#connect">connect</a>
           </nav>
@@ -166,17 +146,16 @@ export default function Home() {
           <Tile delay={0.04} className="profile-tile md:col-span-2 md:row-span-2">
             <div className="profile-top">
               <div className="avatar"><img src="/avatar-crop.jpeg" alt="Viraj Jadhav" /></div>
-              <div className="availability"><span className="status-dot" /> Available for projects</div>
+              <div className="availability"><span className="status-dot" /> Open to collaboration</div>
             </div>
             <div className="profile-copy">
               <h1>Viraj Jadhav</h1>
-              <p className="role-line">Full-Stack Developer &amp; Creator</p>
-              <p className="bio">I build useful things for the web, from first sketch to a calm production deploy. I like sharp ideas, thoughtful interfaces, and shipping with care.</p>
+              <p className="role-line">Developer · Creator · Open-source contributor</p>
+              <p className="bio">I build practical web products and AI tools—from student resources to an offline voice assistant. Currently building with BrutalTools and Nexus-LLM; open to learning, collaboration, and useful ideas.</p>
             </div>
             <div className="social-row">
               <SocialButton icon="ph:github-logo-bold" label="GitHub" href="https://github.com/brutal-45" />
-              <SocialButton icon="ph:dribbble-logo-bold" label="Dribbble" href="https://dribbble.com" />
-              <SocialButton icon="ph:linkedin-logo-bold" label="LinkedIn" href="https://linkedin.com" />
+              <SocialButton icon="ph:linkedin-logo-bold" label="LinkedIn" href="https://linkedin.com/in/brutal-45" />
               <SocialButton icon="ph:envelope-simple-fill" label="Email" href="mailto:creatorsports81@gmail.com" />
             </div>
           </Tile>
@@ -184,27 +163,27 @@ export default function Home() {
           <Tile delay={0.10} className="photo-tile md:col-span-2">
             <div className="photo-image" aria-hidden="true" />
             <div className="photo-gradient" aria-hidden="true" />
-            <div className="photo-caption"><Icon icon="ph:coffee-fill" width="16" height="16" /> On the desk today</div>
+            <div className="photo-caption"><Icon icon="ph:code-bold" width="16" height="16" /> Ideas into software</div>
           </Tile>
 
           <Tile delay={0.16} className="now-playing-tile bg-ink text-white">
-            <div className="tile-topline teal-line"><Icon icon="ph:spotify-logo-fill" width="16" height="16" /><span>Now playing</span></div>
+            <div className="tile-topline teal-line"><Icon icon="ph:code-bold" width="16" height="16" /><span>Building now</span></div>
             <div className="track-row">
-              <div className="album-art"><Icon icon="ph:music-notes-fill" width="28" height="28" /></div>
-              <div className="track-copy"><strong>Something in the Way</strong><span>Nirvana</span></div>
+              <div className="album-art"><Icon icon="ph:sparkle-fill" width="28" height="28" /></div>
+              <div className="track-copy"><strong>Nexus Assistant</strong><span>Offline voice AI · Python</span></div>
             </div>
-            <div className="player-bottom"><div className="equalizer" aria-label="Playing"><i /><i /><i /><i /><i /></div><span className="timestamp">2:41</span></div>
+            <div className="player-bottom"><span className="timestamp">Local-first AI</span><span className="timestamp">Open source</span></div>
           </Tile>
 
           <Tile delay={0.22} className="stat-tile bg-teal text-white">
-            <div className="stat-top"><Icon icon="ph:github-logo-bold" width="20" height="20" /><span className="trend-chip"><Icon icon="ph:trend-up-bold" width="14" height="14" /> +24</span></div>
-            <div><div className="stat-number">24+</div><div className="stat-caption">projects shipped</div></div>
+            <div className="stat-top"><Icon icon="ph:github-logo-bold" width="20" height="20" /><span className="trend-chip">GitHub</span></div>
+            <div><div className="stat-number">30</div><div className="stat-caption">public repositories</div></div>
           </Tile>
 
           <Tile delay={0.28} className="project-tile md:col-span-2">
             <div className="project-icon"><Icon icon="ph:rocket-launch-fill" width="36" height="36" /></div>
-            <div className="project-copy"><div className="eyebrow">Latest project</div><h2>Shipshape</h2><div className="tag-row"><Chip icon="ph:code-bold">Next.js</Chip><Chip icon="ph:paint-brush-bold">Tailwind</Chip><span className="live-tag"><span /> Live</span></div></div>
-            <a className="round-arrow" href="https://github.com" target="_blank" rel="noreferrer" aria-label="Open latest project"><Icon icon="ph:arrow-up-right-bold" width="19" height="19" /></a>
+            <div className="project-copy"><div className="eyebrow">Featured project</div><h2>Nexus Assistant</h2><div className="tag-row"><Chip icon="ph:code-bold">Python</Chip><Chip icon="ph:sparkle-fill">Offline AI</Chip><span className="live-tag"><span /> Live</span></div></div>
+            <a className="round-arrow" href="https://github.com/brutal-45/Nexus-assistant" target="_blank" rel="noreferrer" aria-label="Open Nexus Assistant on GitHub"><Icon icon="ph:arrow-up-right-bold" width="19" height="19" /></a>
           </Tile>
 
           <Tile delay={0.34} className="map-tile">
@@ -212,29 +191,31 @@ export default function Home() {
               <path d="M-25 145 L42 98 L218 34" /><path d="M-10 32 L66 87 L215 174" /><path d="M50 -15 L92 73 L118 216" /><path d="M154 -10 L138 77 L167 215" /><path className="thin" d="M-10 181 L84 127 L224 119" /><path className="thin" d="M24 -8 L101 34 L224 63" />
             </svg>
             <div className="map-pin"><span><Icon icon="ph:map-pin-fill" width="20" height="20" /></span></div>
-            <div className="map-bottom"><span className="map-chip"><Icon icon="ph:map-pin-fill" width="14" height="14" /> Pune, IN</span><span className="local-time">14:22</span></div>
+            <div className="map-bottom"><span className="map-chip"><Icon icon="ph:map-pin-fill" width="14" height="14" /> Online · worldwide</span><span className="local-time">Open source</span></div>
           </Tile>
 
           <Tile delay={0.40} className="newsletter-tile bg-apricot text-ink">
-            <div className="newsletter-top"><span className="eyebrow ink-eyebrow">The weekly</span><Icon icon="ph:envelope-simple-fill" width="21" height="21" /></div>
-            <div><h2>Read my<br />newsletter</h2><p>3,200 makers subscribed</p></div>
+            <div className="newsletter-top"><span className="eyebrow ink-eyebrow">Open source</span><Icon icon="ph:github-logo-bold" width="21" height="21" /></div>
+            <div><h2>Build in<br />the open</h2><p>Explore projects on GitHub</p></div>
           </Tile>
 
           <Tile delay={0.46} className="toolbox-tile md:col-span-2">
-            <div className="eyebrow">Toolbox</div>
+            <div className="eyebrow">Skills in my GitHub</div>
             <div className="toolbox-chips">
-              <Chip icon="ph:figma-logo-fill" className="teal-icon">Figma</Chip>
-              <Chip icon="ph:brackets-curly-bold" className="purple-icon">Next.js</Chip>
-              <Chip icon="ph:wind-bold" className="teal-icon">Tailwind</Chip>
-              <Chip icon="ph:sparkle-fill" className="apricot-icon">Superdesign</Chip>
-              <Chip icon="ph:database-fill" className="teal-icon">Supabase</Chip>
-              <Chip icon="ph:cursor-text-bold" className="apricot-icon">Framer</Chip>
+              <Chip icon="ph:brackets-curly-bold" className="purple-icon">TypeScript</Chip>
+              <Chip icon="ph:code-bold" className="teal-icon">Python</Chip>
+              <Chip icon="ph:code-bold" className="teal-icon">JavaScript</Chip>
+              <Chip icon="ph:wind-bold" className="teal-icon">React / Next.js</Chip>
+              <Chip icon="ph:wind-bold" className="teal-icon">Tailwind CSS</Chip>
+              <Chip icon="ph:code-bold" className="apricot-icon">C · Shell</Chip>
+              <Chip icon="ph:database-fill" className="teal-icon">Local AI · LLMs</Chip>
+              <Chip icon="ph:git-commit-bold" className="apricot-icon">GitHub Actions</Chip>
             </div>
           </Tile>
 
           <Tile delay={0.52} className="email-tile md:col-span-2 bg-ink text-white">
             <div className="email-glow" aria-hidden="true" />
-            <div className="email-copy"><h2>Let&apos;s make something</h2><p>Open for one good project this fall.</p></div>
+            <div className="email-copy"><h2>Let&apos;s make something</h2><p>Open to collaboration, open-source work, and interesting problems.</p></div>
             <a href="mailto:creatorsports81@gmail.com" className="say-hello">Say hello <Icon icon="ph:arrow-right-bold" width="17" height="17" /></a>
           </Tile>
         </section>
@@ -242,14 +223,14 @@ export default function Home() {
         <div className="readme-sections">
           <AboutReadme />
           <ArsenalReadme />
-          <AnalyticsReadme />
+          <ProjectsReadme />
           <WorkflowReadme />
           <PhilosophyReadme />
           <FunReadme />
           <ConnectReadme />
         </div>
 
-        <footer className="footer"><span>© 2026 Viraj Jadhav · @brutal-45</span><span>Made with <Icon icon="ph:heart-fill" width="13" height="13" /> and a bento grid</span></footer>
+        <footer className="footer"><span>© {new Date().getFullYear()} Viraj Jadhav · @brutal-45</span><span>Made with <Icon icon="ph:heart-fill" width="13" height="13" /> and a bento grid</span></footer>
       </div>
     </main>
   )
@@ -269,20 +250,20 @@ function ReadmeSection({ id, number, label, title, copy, children }: { id: strin
 
 function AboutReadme() {
   return (
-    <ReadmeSection id="about" number="01" label="about me" title="A developer profile, without the corporate fog." copy="The short version of the README, translated into something you can actually skim. I build, learn, share, and keep the coffee close.">
+    <ReadmeSection id="about" number="01" label="about me" title="A developer profile, without the corporate fog." copy="A quick introduction to the person behind @brutal-45: a developer and creator building useful tools and learning in public.">
       <div className="about-readme-grid">
         <div className="readme-card terminal-readme">
           <div className="terminal-bar"><span className="terminal-lights"><i /><i /><i /></span><span>brutal-45@github: ~</span><Icon icon="ph:code-bold" width="16" height="16" /></div>
           <div className="terminal-body">
             <div><span className="prompt">brutal-45@github</span><span className="path">:~$</span> <span>whoami</span></div>
-            <div className="terminal-output"><span>USER</span><b>brutal-45</b><span>ROLE</span><b>Full-Stack Developer &amp; Creator</b><span>LOCATION</span><b>Earth, mostly online</b><span>STATUS</span><b className="green-text">● Open to collaboration</b><span>FUEL</span><b>Coffee &amp; curiosity</b><span>GOAL</span><b>Make a dent in the universe</b><span>MOTTO</span><b>&quot;Code hard, stay humble, ship fast.&quot;</b></div>
+            <div className="terminal-output"><span>USER</span><b>brutal-45</b><span>ROLE</span><b>Developer · Creator · Contributor</b><span>COMPANY</span><b>BrutalTools &amp; Nexus-LLM</b><span>STATUS</span><b className="green-text">● Open to collaboration</b><span>FOCUS</span><b>AI tools &amp; useful web apps</b><span>LEARNING</span><b>Always</b></div>
             <div><span className="prompt">brutal-45@github</span><span className="path">:~$</span> <span>echo $NEXT_MOVE</span></div>
             <div className="terminal-success">building useful things <span className="terminal-cursor" /></div>
           </div>
         </div>
         <div className="readme-card facts-card">
-          <div className="facts-head"><span className="readme-card-label">what I&apos;m up to</span><Icon icon="ph:sparkle-fill" width="19" height="19" /></div>
-          <ul className="facts-list"><li><span>01</span> Building exciting projects</li><li><span>02</span> Learning new technologies</li><li><span>03</span> Open to open-source collaboration</li><li><span>04</span> Aiming for 3,000+ contributions</li><li><span>05</span> Sharing knowledge and code</li><li><span>06</span> Dreaming in code and design</li></ul>
+          <div className="facts-head"><span className="readme-card-label">current focus</span><Icon icon="ph:sparkle-fill" width="19" height="19" /></div>
+          <ul className="facts-list"><li><span>01</span> Offline voice assistant and local LLMs</li><li><span>02</span> Practical AI and developer tools</li><li><span>03</span> Student-focused web products</li><li><span>04</span> Open-source projects and learning resources</li></ul>
         </div>
       </div>
     </ReadmeSection>
@@ -290,41 +271,57 @@ function AboutReadme() {
 }
 
 const stackGroups = [
-  { label: 'Languages', tone: 'violet', items: ['Python', 'JavaScript', 'TypeScript', 'C++', 'Java', 'Go', 'Rust', 'C', 'HTML5', 'CSS3', 'SQL', 'Shell'] },
-  { label: 'Frameworks', tone: 'cyan', items: ['React', 'Next.js', 'Vue.js', 'Svelte', 'Node.js', 'Express', 'FastAPI', 'Django', 'Flask', 'Tailwind CSS', 'Bootstrap', 'Three.js'] },
-  { label: 'Databases', tone: 'green', items: ['MongoDB', 'PostgreSQL', 'MySQL', 'Redis', 'SQLite', 'Firebase'] },
-  { label: 'Cloud & DevOps', tone: 'rose', items: ['Docker', 'Kubernetes', 'AWS', 'Vercel', 'Netlify', 'Linux', 'Nginx', 'GitHub Actions'] },
-  { label: 'Tools', tone: 'orange', items: ['Git', 'VS Code', 'Neovim', 'Figma', 'Postman', 'NPM', 'Yarn', 'PNPM'] },
+  { label: 'Languages in my repos', tone: 'violet', items: ['TypeScript', 'Python', 'JavaScript', 'HTML', 'CSS', 'C', 'Shell'] },
+  { label: 'Web', tone: 'cyan', items: ['React', 'Next.js', 'Tailwind CSS', 'Vercel', 'GitHub Pages'] },
+  { label: 'Current interests', tone: 'green', items: ['Local AI', 'Voice interfaces', 'LLM integrations', 'Education tools', 'Open source'] },
 ]
 
 function ArsenalReadme() {
   return (
-    <ReadmeSection id="stack" number="02" label="tech arsenal" title="A wide toolbox with a pragmatic center." copy="These are the technologies I reach for, grouped the way I actually use them. The best stack is the one that makes the product feel simple.">
+    <ReadmeSection id="stack" number="02" label="tech arsenal" title="Tools reflected in the work." copy="A focused snapshot based on public projects and profile details—not a list of every framework I have ever tried.">
       <div className="arsenal-layout">
         <div className="readme-card arsenal-card">{stackGroups.map((group) => <div className="stack-group" key={group.label}><div className={`stack-group-title ${group.tone}`}><span className="stack-dot" />{group.label}<span className="stack-count">{String(group.items.length).padStart(2, '0')}</span></div><div className="stack-pills">{group.items.map((item) => <span key={item} className="stack-pill">{item}</span>)}</div></div>)}</div>
-        <div className="readme-card proficiency-card"><div className="facts-head"><span className="readme-card-label">skill proficiency</span><span className="mini-badge">always learning</span></div><div className="proficiency-list">{[['Frontend', '90%', 'React, Next.js, Vue, Tailwind', 'violet'], ['Backend', '85%', 'Node.js, Python, FastAPI', 'cyan'], ['Database', '80%', 'MongoDB, PostgreSQL, Redis', 'green'], ['DevOps', '70%', 'Docker, AWS, CI/CD', 'rose'], ['Mobile', '65%', 'React Native', 'orange']].map(([name, percent, tools, tone]) => <div className="proficiency-row" key={name}><div className="proficiency-meta"><b>{name}</b><span>{percent}</span></div><div className="proficiency-track"><span className={`proficiency-fill ${tone}`} style={{ width: percent }} /></div><small>{tools}</small></div>)}</div></div>
+        <div className="readme-card proficiency-card"><div className="facts-head"><span className="readme-card-label">what I like building</span><span className="mini-badge">learning by shipping</span></div><div className="focus-list"><div><b>01</b><span><strong>Useful AI</strong><small>Offline-first assistants and approachable LLM tools</small></span></div><div><b>02</b><span><strong>Helpful web apps</strong><small>Small, focused products for real everyday needs</small></span></div><div><b>03</b><span><strong>Open source</strong><small>Projects, guides, and resources others can build on</small></span></div></div></div>
       </div>
     </ReadmeSection>
   )
 }
 
-const heatLevels = [0, 0, 1, 0, 2, 1, 0, 3, 2, 1, 4, 1, 2, 3, 0, 2, 1, 4, 3, 2, 1, 0, 3, 4, 2, 1, 0, 2, 3, 1, 4, 2]
+const featuredProjects = [
+  { name: 'Nexus Assistant', category: 'AI · Python', description: 'An offline, voice-activated assistant combining task automation with local language models.', repo: 'Nexus-assistant', href: 'https://github.com/brutal-45/Nexus-assistant', live: 'https://brutal-45.github.io/Nexus-assistant/', icon: 'ph:sparkle-fill', tone: 'violet' },
+  { name: 'MHT-CET College Finder', category: 'Education · TypeScript', description: 'A student-focused app for finding information about Maharashtra colleges and the MHT-CET exam.', repo: 'mht-cet-app', href: 'https://github.com/brutal-45/mht-cet-app', live: 'https://maharastra-colleges-list.vercel.app', icon: 'ph:users-three-bold', tone: 'cyan' },
+  { name: 'Campus-Cred', category: 'Education · Web app', description: 'A free internship platform built to help college students discover opportunities.', repo: 'Campus-Cred', href: 'https://github.com/brutal-45/Campus-Cred', live: 'https://campus-cred-theta.vercel.app/', icon: 'ph:rocket-launch-fill', tone: 'green' },
+  { name: 'Green-AI', category: 'AI · Sustainability', description: 'An AI-powered waste-to-energy concept with monitoring, analytics, and community features.', repo: 'Green-AI', href: 'https://github.com/brutal-45/Green-AI', live: 'https://wasteai-nexus.vercel.app/', icon: 'ph:code-bold', tone: 'orange' },
+  { name: 'Brutal Image', category: 'Creative tools · TypeScript', description: 'A free, browser-based image editor project with a live web app.', repo: 'brutal-image', href: 'https://github.com/brutal-45/brutal-image', live: 'https://brutal-image.vercel.app', icon: 'ph:sparkle-fill', tone: 'violet' },
+  { name: 'Marathi Learn', category: 'Learning · Python', description: 'A small learning resource for people exploring the Marathi language.', repo: 'Marathi-Learn', href: 'https://github.com/brutal-45/Marathi-Learn', live: 'https://brutal-45.github.io/Marathi-Learn/', icon: 'ph:book-open-bold', tone: 'cyan' },
+  { name: 'Brutal-mod', category: 'Audio · TypeScript', description: 'A soundboard project for playing digital audio effects, open to community contributions.', repo: 'Brutal-mod', href: 'https://github.com/brutal-45/Brutal-mod', icon: 'ph:music-notes-fill', tone: 'green' },
+  { name: 'Nativelet', category: 'React Native · Animations', description: 'An ongoing collection of mobile animation patterns using Motion, Reanimated, Gesture Handler, and Skia.', repo: 'Nativelet', href: 'https://github.com/brutal-45/Nativelet', icon: 'ph:rocket-launch-fill', tone: 'orange' },
+]
 
-function AnalyticsReadme() {
+function ProjectsReadme() {
   return (
-    <ReadmeSection id="analytics" number="03" label="github analytics" title="Proof of life in the contribution graph." copy="A designed snapshot of the work loop behind the work. Live API data can plug in later, but the story is already clear: consistent beats dramatic sprints.">
-      <div className="analytics-stat-grid"><Metric value="846" label="commits this year" change="+18.4%" icon="ph:git-commit-bold" tone="cyan" /><Metric value="24+" label="projects shipped" change="since 2021" icon="ph:rocket-launch-fill" tone="violet" /><Metric value="3,000+" label="contributions goal" change="in progress" icon="ph:target-bold" tone="orange" /><Metric value="99.9%" label="curiosity uptime" change="always online" icon="ph:activity-bold" tone="green" /></div>
-      <div className="analytics-layout">
-        <div className="readme-card contribution-card"><div className="analytics-card-head"><div><span className="readme-card-label">contribution field</span><p>less green squares, more useful software</p></div><span className="year-badge">2026 <Icon icon="ph:caret-down-bold" width="13" height="13" /></span></div><div className="months"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div><div className="heatmap-wrap"><div className="weekday-labels"><span>Mon</span><span>Wed</span><span>Fri</span></div><div className="heatmap">{Array.from({ length: 196 }).map((_, index) => <span key={index} className={`heat-cell heat-${heatLevels[(index * 7 + index * index) % heatLevels.length]}`} />)}</div></div><div className="heat-legend"><span>less</span><i className="heat-0" /><i className="heat-1" /><i className="heat-2" /><i className="heat-3" /><i className="heat-4" /><span>more</span></div></div>
-        <div className="readme-card graph-card"><div className="analytics-card-head"><div><span className="readme-card-label">commit rhythm</span><p>small pushes, compounding momentum</p></div><Icon icon="ph:chart-line-up-bold" width="20" height="20" className="accent-icon" /></div><div className="line-chart"><svg viewBox="0 0 520 180" role="img" aria-label="Commit rhythm line chart"><defs><linearGradient id="graphFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0f9d8f" stopOpacity=".28" /><stop offset="100%" stopColor="#0f9d8f" stopOpacity="0" /></linearGradient></defs><path className="chart-grid" d="M0 35H520M0 90H520M0 145H520" /><path className="chart-area" d="M0 145 C28 140 32 122 56 128 S90 95 112 112 S145 75 168 97 S200 63 224 85 S252 105 280 72 S318 92 340 58 S378 78 400 40 S438 56 462 28 S495 49 520 14 V180 H0Z" /><path className="chart-line" d="M0 145 C28 140 32 122 56 128 S90 95 112 112 S145 75 168 97 S200 63 224 85 S252 105 280 72 S318 92 340 58 S378 78 400 40 S438 56 462 28 S495 49 520 14" /></svg></div><div className="graph-footer"><span>Jan 2025</span><span>Dec 2025</span></div></div>
-      </div>
-      <div className="language-strip readme-card"><span className="readme-card-label">most-used languages</span><div className="language-bar"><span className="lang-ts" style={{ width: '38%' }} /><span className="lang-python" style={{ width: '26%' }} /><span className="lang-js" style={{ width: '19%' }} /><span className="lang-go" style={{ width: '10%' }} /><span className="lang-other" style={{ width: '7%' }} /></div><div className="language-labels"><span><i className="lang-ts" />TypeScript 38%</span><span><i className="lang-python" />Python 26%</span><span><i className="lang-js" />JavaScript 19%</span><span><i className="lang-go" />Go 10%</span><span><i className="lang-other" />Other 7%</span></div></div>
+    <ReadmeSection id="work" number="03" label="selected work" title="A few things I have been building." copy="A selection from my public GitHub projects: AI experiments, student tools, and practical web products. Follow the repository links for the source and latest details.">
+      <div className="featured-projects">{featuredProjects.map((project) => <article className="readme-card featured-project" key={project.repo}><div className={`featured-icon ${project.tone}`}><Icon icon={project.icon} width="22" height="22" /></div><div className="featured-project-copy"><div className="featured-category">{project.category}</div><h3>{project.name}</h3><p>{project.description}</p><div className="featured-links"><a href={project.href} target="_blank" rel="noreferrer">GitHub repository <Icon icon="ph:arrow-up-right-bold" width="14" height="14" /></a>{project.live && <a href={project.live} target="_blank" rel="noreferrer">Live project <Icon icon="ph:arrow-up-right-bold" width="14" height="14" /></a>}</div></div></article>)}</div>
+      <div className="github-profile-strip"><div><span className="readme-card-label">github profile</span><p>Public code, experiments, and projects—straight from the source.</p></div><GitHubStats /><a className="github-profile-link" href="https://github.com/brutal-45" target="_blank" rel="noreferrer">View profile <Icon icon="ph:arrow-up-right-bold" width="15" height="15" /></a></div>
     </ReadmeSection>
   )
 }
 
-function Metric({ value, label, change, icon, tone }: { value: string; label: string; change: string; icon: string; tone: string }) {
-  return <div className="metric-card"><div className={`metric-icon ${tone}`}><Icon icon={icon} width="17" height="17" /></div><div className="metric-value">{value}</div><div className="metric-label">{label}</div><div className={`metric-change ${tone}`}>{change}</div></div>
+function GitHubStats() {
+  const [stats, setStats] = useState({ repos: 30, followers: 333 })
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('https://api.github.com/users/brutal-45', { signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
+      .then((profile) => {
+        if (profile) setStats({ repos: profile.public_repos, followers: profile.followers })
+      })
+      .catch(() => undefined)
+    return () => controller.abort()
+  }, [])
+
+  return <div className="github-live-stats" aria-label="GitHub public profile statistics"><div><strong>{stats.repos}</strong><span>public repos</span></div><div><strong>{stats.followers}</strong><span>followers</span></div></div>
 }
 
 const workflowSteps = [
@@ -346,7 +343,7 @@ function WorkflowReadme() {
 
 const philosophy = [
   ['Clean code', 'Code should read like a thoughtful note to the person who comes after you.', 'ph:code-bold', 'violet'],
-  ['Keep learning', 'Stay curious long enough for the next useful idea to find you.', 'ph:book-open-bold', 'cyan'],
+  ['Keep learning', 'Stay curious long enough for the next useful idea to find you.', 'ph:sparkle-fill', 'cyan'],
   ['Open source', 'Share the work, document the sharp edges, make the room bigger.', 'ph:users-three-bold', 'green'],
   ['Ship fast', 'Make the smallest useful version, then let reality teach you.', 'ph:rocket-launch-fill', 'orange'],
 ]
@@ -379,8 +376,8 @@ $ git log --oneline
 
 function ConnectReadme() {
   return (
-    <ReadmeSection id="connect" number="07" label="support & connect" title="The best projects start with a hello." copy="Star a repo, open an issue, send a note, or bring a hard problem. I am always happier when the work has a real person on the other side.">
-      <div className="connect-grid"><div className="connect-card connect-primary"><div><div className="eyebrow light-eyebrow">open channel</div><h3>Let&apos;s build something worth shipping.</h3><p>Available for collaboration, open-source experiments, and a few focused product builds.</p></div><a href="mailto:creatorsports81@gmail.com" className="connect-button">Email me <Icon icon="ph:arrow-up-right-bold" width="17" height="17" /></a></div><div className="connect-card support-card"><div className="readme-card-label">how to support the work</div><div className="support-links"><a href="https://github.com/brutal-45?tab=repositories" target="_blank" rel="noreferrer"><Icon icon="ph:star-fill" width="16" height="16" /> Star my repos <Icon icon="ph:arrow-up-right-bold" width="14" height="14" /></a><a href="https://github.com/brutal-45" target="_blank" rel="noreferrer"><Icon icon="ph:user-plus-bold" width="16" height="16" /> Follow me <Icon icon="ph:arrow-up-right-bold" width="14" height="14" /></a><a href="https://github.com/brutal-45/issues" target="_blank" rel="noreferrer"><Icon icon="ph:bug-beetle-bold" width="16" height="16" /> Report an issue <Icon icon="ph:arrow-up-right-bold" width="14" height="14" /></a></div></div></div><div className="connect-links"><a href="mailto:creatorsports81@gmail.com"><Icon icon="ph:envelope-simple-fill" width="17" height="17" /> creatorsports81@gmail.com</a><a href="https://github.com/brutal-45" target="_blank" rel="noreferrer"><Icon icon="ph:github-logo-bold" width="17" height="17" /> github.com/brutal-45</a><a href="https://linkedin.com" target="_blank" rel="noreferrer"><Icon icon="ph:linkedin-logo-bold" width="17" height="17" /> LinkedIn</a><a href="https://dev.to" target="_blank" rel="noreferrer"><Icon icon="ph:article-bold" width="17" height="17" /> Dev.to</a><a href="https://hashnode.com" target="_blank" rel="noreferrer"><Icon icon="ph:hash-bold" width="17" height="17" /> Hashnode</a></div>
+    <ReadmeSection id="connect" number="07" label="support & connect" title="The best projects start with a hello." copy="Interested in an open-source project, have a useful idea, or want to collaborate? Email is the best place to start.">
+      <div className="connect-grid"><div className="connect-card connect-primary"><div><div className="eyebrow light-eyebrow">open channel</div><h3>Let&apos;s build something worth shipping.</h3><p>Available for collaboration, open-source experiments, and a few focused product builds.</p></div><a href="mailto:creatorsports81@gmail.com" className="connect-button">Email me <Icon icon="ph:arrow-up-right-bold" width="17" height="17" /></a></div><div className="connect-card support-card"><div className="readme-card-label">how to support the work</div><div className="support-links"><a href="https://github.com/brutal-45?tab=repositories" target="_blank" rel="noreferrer"><Icon icon="ph:star-fill" width="16" height="16" /> Star my repos <Icon icon="ph:arrow-up-right-bold" width="14" height="14" /></a><a href="https://github.com/brutal-45" target="_blank" rel="noreferrer"><Icon icon="ph:user-plus-bold" width="16" height="16" /> Follow me <Icon icon="ph:arrow-up-right-bold" width="14" height="14" /></a><a href="https://github.com/brutal-45/issues" target="_blank" rel="noreferrer"><Icon icon="ph:bug-beetle-bold" width="16" height="16" /> Report an issue <Icon icon="ph:arrow-up-right-bold" width="14" height="14" /></a></div></div></div><div className="connect-links"><a href="mailto:creatorsports81@gmail.com"><Icon icon="ph:envelope-simple-fill" width="17" height="17" /> creatorsports81@gmail.com</a><a href="https://github.com/brutal-45" target="_blank" rel="noreferrer"><Icon icon="ph:github-logo-bold" width="17" height="17" /> github.com/brutal-45</a><a href="https://linkedin.com/in/brutal-45" target="_blank" rel="noreferrer"><Icon icon="ph:linkedin-logo-bold" width="17" height="17" /> LinkedIn</a><a href="https://x.com/brutal-45" target="_blank" rel="noreferrer"><Icon icon="ph:share-network-bold" width="17" height="17" /> X</a><a href="https://dev.to/brutal-45" target="_blank" rel="noreferrer"><Icon icon="ph:article-bold" width="17" height="17" /> Dev.to</a><a href="https://hashnode.com/@brutal-45" target="_blank" rel="noreferrer"><Icon icon="ph:hash-bold" width="17" height="17" /> Hashnode</a></div>
     </ReadmeSection>
   )
 }
