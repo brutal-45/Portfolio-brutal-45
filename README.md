@@ -1,6 +1,8 @@
-# Viraj Jadhav · Bento Portfolio
+# Viraj Jadhav · Portfolio
 
-A clean bento-grid personal profile page for Viraj Jadhav, built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and locally bundled Phosphor icons through Iconify.
+A personal portfolio for [@brutal-45](https://github.com/brutal-45), built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and locally bundled Phosphor icons.
+
+The profile and project details are based on the public GitHub profile and repositories. The project list is curated in `app/page.tsx`; repository and follower counts refresh from GitHub's public user API in the browser, with a sensible fallback if the API is unavailable.
 
 ## Run locally
 
@@ -18,52 +20,25 @@ npm run build
 npm start
 ```
 
-The `start` script binds to `0.0.0.0` and automatically uses Render's `PORT` environment variable. It falls back to port `3000` locally.
+The `start` script binds to `0.0.0.0` and uses Render's `PORT` environment variable when available (default: `3000`).
 
 ## Deploy to Render
 
 This repository includes a `render.yaml` Blueprint configuration.
 
-### Option 1: Blueprint deploy
-
 1. Push the repository to GitHub.
 2. In Render, choose **New +** and then **Blueprint**.
-3. Select the GitHub repository.
-4. Render will read `render.yaml` and use:
-   - Build command: `npm ci && npm run build`
-   - Start command: `npm start`
-   - Node.js: `20`
-5. Click **Apply** and wait for the first deploy to finish.
+3. Select the GitHub repository and apply the Blueprint.
 
-### Option 2: Manual Web Service
-
-Use these settings:
-
-- **Runtime:** Node
-- **Build command:** `npm ci && npm run build`
-- **Start command:** `npm start`
-- **Node version:** `20`
-- **Environment:** no secrets are required for the current static portfolio
-
-Render will provide the public URL after the service becomes healthy.
+The configuration uses `npm ci && npm run build`, `npm start`, and Node.js 20. No application secrets are required.
 
 ## Structure
 
-- `app/page.tsx` contains the interactive mixed-span bento grid:
-  - profile anchor card
-  - generated workspace photo tile
-  - now-playing card with CSS equalizer
-  - follower statistic card
-  - featured project card
-  - inline SVG map tile
-  - newsletter card
-  - toolbox chips
-  - contact CTA
-- `app/globals.css` contains the paper-grey dotted canvas, restrained teal and apricot palette, tile hover lift, responsive rules, typography, shadows, and micro-interactions.
-- `app/layout.tsx` contains the App Router metadata and global stylesheet import.
-- `tailwind.config.ts` maps the canvas, ink, teal, apricot, font, and shadow tokens.
-- `public/desk.jpg` is the local workspace image used by the photo tile.
+- `app/page.tsx` contains the portfolio, current focus, real project links, social links, and live GitHub profile counts.
+- `app/globals.css` contains the responsive bento layout and visual styles.
+- `app/layout.tsx` contains page metadata and Open Graph details.
+- `public/` contains the locally bundled visual assets.
 
 ## Personalization
 
-Update the profile copy, project title, links, numbers, and contact address in `app/page.tsx`. The primary contact email is `creatorsports81@gmail.com`.
+Update the profile copy and `featuredProjects` in `app/page.tsx`. The public GitHub API endpoint is configured for `brutal-45` in `GitHubStats`. Contact email: `creatorsports81@gmail.com`.
